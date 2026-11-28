@@ -15,11 +15,11 @@ but not triggering the `E04_AutomationRule_Playbook` when incidents were created
 
 **Playbooks deployed (all Active):**
 
-![Playbooks Active](screenshots/EX04_01_playbooks-active-status.png)
+![Playbooks Active](../../screenshots/EX04_01_playbooks-active-status.png)
 
 **Automation rules configured:**
 
-![Automation Rules List](screenshots/EX04_02_automation-rules-list.png)
+![Automation Rules List](../../screenshots/EX04_02_automation-rules-list.png)
 
 ---
 
@@ -32,7 +32,7 @@ Opened `E04_AutomationRule` → found two AND conditions:
 - `Severity = High`
 - `Alert product names Contains Microsoft Defender for Office 365`
 
-![Root Cause Condition](screenshots/EX04_03_root-cause-MDO-condition.png)
+![Root Cause Condition](../../screenshots/EX04_03_root-cause-MDO-condition.png)
 
 ### Step 2: Cross-reference with Actual Incident Data
 
@@ -58,14 +58,14 @@ Updated conditions to Severity = 4 selected (all) + Alert product names = 13 sel
 (all Microsoft products). Still incorrect — custom log vendor incidents 
 still not in the Microsoft product name list.
 
-![Conditions Still Wrong](screenshots/EX04_05_conditions-severity-all-selected.png)
+![Conditions Still Wrong](../../screenshots/EX04_05_conditions-severity-all-selected.png)
 
 ### Step 4: Final Fix Applied
 
 Deleted ALL conditions from `E04_AutomationRule`. 
 Rule now triggers on ANY incident created in soc-workspace.
 
-![Automation Rule Fixed](screenshots/EX04_04_actions-permissions-warning.png)
+![Automation Rule Fixed](../../screenshots/EX04_04_actions-permissions-warning.png)
 
 ### SC-200 Table Translation
 
@@ -82,26 +82,26 @@ Rule now triggers on ANY incident created in soc-workspace.
 
 ### Playbook Run Panel (before trigger)
 
-![Run Playbook Panel](screenshots/EX04_06_run-playbook-panel.png)
+![Run Playbook Panel](../../screenshots/EX04_06_run-playbook-panel.png)
 
 ### Runs Tab — Empty Before Fix
 
-![Runs Empty](screenshots/EX04_07_playbook-succeeded-runs-tab.png)
+![Runs Empty](../../screenshots/EX04_07_playbook-succeeded-runs-tab.png)
 
 ### Playbook Succeeded — Manual Trigger Confirmed
 
 `E04_AutomationRule_Playbook` — Status: **Succeeded**  
 Timestamp: 5/9/2026, 08:50:14 AM
 
-![Playbook Succeeded](screenshots/EX04_07_playbook-succeeded-runs-tab.png)
+![Playbook Succeeded](../../screenshots/EX04_07_playbook-succeeded-runs-tab.png)
 
 ### Logic App JSON Output — Root Cause Evidence
 
 Full incident payload received by Logic App:
 
-![JSON Output Page 1](screenshots/EX04_08_logicapp-output-json-p1.png)
+![JSON Output Page 1](../../screenshots/EX04_08_logicapp-output-json-p1.png)
 
-![JSON Output Page 2](screenshots/EX04_09_logicapp-output-json-p2.png)
+![JSON Output Page 2](../../screenshots/EX04_09_logicapp-output-json-p2.png)
 
 **Key fields confirmed in output:**
 - `objectEventType: Create` — incident creation event captured
@@ -117,11 +117,11 @@ Full incident payload received by Logic App:
 
 ### Playbook Permissions — Configure
 
-![Playbook Permissions](screenshots/EX04_10_playbook-permissions-configure.png)
+![Playbook Permissions](../../screenshots/EX04_10_playbook-permissions-configure.png)
 
 ### SentinelLabRG Granted
 
-![SentinelLabRG](screenshots/EX04_11_sentinellabrg-permissions-granted.png)
+![SentinelLabRG](../../screenshots/EX04_11_sentinellabrg-permissions-granted.png)
 
 **Permissions status:**
 - SOC-Lab resource group → already in Current permissions ✅

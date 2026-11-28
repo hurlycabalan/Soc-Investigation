@@ -26,7 +26,7 @@ AuthenticationEvents
 ```
 
 **Screenshot — Query Results:**  
-![Drill 1 - Failed logins by username](https://raw.githubusercontent.com/hurlycabalan/Soc-Investigation/main/KQL-Drills/Drill2.png)
+![Drill 1 - Failed logins by username](https://raw.githubusercontent.com/hurlycabalan/Soc-Investigation/main/KQL-Drills/screenshots/Drill2.png)
 
 **Finding:**  
 User `jadenman` recorded 22 failed login attempts — significantly above the normal threshold. This pattern is consistent with an automated brute force or password spraying attack targeting a specific account.
@@ -58,7 +58,7 @@ AuthenticationEvents
 ```
 
 **Screenshot — Query Results:**  
-![Drill 2 - Failed logins by IP](https://raw.githubusercontent.com/hurlycabalan/Soc-Investigation/main/KQL-Drills/src_ip.png)
+![Drill 2 - Failed logins by IP](https://raw.githubusercontent.com/hurlycabalan/Soc-Investigation/main/KQL-Drills/screenshots/src_ip.png)
 
 **Finding:**  
 IP address `88.150.11.111` generated 10 failed login attempts. This is an external IP not associated with any known corporate or trusted network range — high confidence external threat actor.
@@ -89,7 +89,7 @@ Email
 ```
 
 **Screenshot — Query Results:**  
-![Drill 3 - Phishing detection](https://raw.githubusercontent.com/hurlycabalan/Soc-Investigation/main/KQL-Drills/3800Query.png)
+![Drill 3 - Phishing detection](https://raw.githubusercontent.com/hurlycabalan/Soc-Investigation/main/KQL-Drills/screenshots/3800Query.png)
 
 **Finding:**  
 3,869 emails were identified where the `reply_to` address differs from the `sender` address. This volume strongly suggests an active phishing campaign or bulk BEC attempt targeting the organization.

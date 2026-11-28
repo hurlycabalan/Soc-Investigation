@@ -281,16 +281,16 @@ OktaV2_CL
 ### S2 — Investigation Screenshots
 
 **Step 1: Okta Authentication**  
-![Okta_Auth_Query](./images/S2-Step1-Okta-Auth.png)
+*Evidence not present in repository: Okta_Auth_Query (`S2-Step1-Okta-Auth.png`).*
 
 **Step 2: SigninLogs Access Scope**  
-![SigninLogs_Access](./images/S2-Step2-SigninLogs.png)
+*Evidence not present in repository: SigninLogs_Access (`S2-Step2-SigninLogs.png`).*
 
 **Step 3: CrowdStrike Data Volume**  
-![CrowdStrike_Staging](./images/S2-Step3-CrowdStrike.png)
+*Evidence not present in repository: CrowdStrike_Staging (`S2-Step3-CrowdStrike.png`).*
 
 **Step 4: Behavioral Baseline**  
-![Baseline_Spike](./images/S2-Step4-Baseline.png)
+*Evidence not present in repository: Baseline_Spike (`S2-Step4-Baseline.png`).*
 
 ---
 

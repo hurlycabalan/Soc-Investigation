@@ -4,7 +4,7 @@
 **Exercise:** Ex04 — Automation Rule Trigger Failure  
 **Analyst:** Hurly Jimenez Cabalan  
 **Environment:** Microsoft Sentinel (soc-workspace) + Defender XDR  
-**Status:** ✅ Complete  
+**Status:** Partially verified — manual execution documented; automatic trigger retest pending  
 
 ---
 
@@ -63,7 +63,7 @@ still not in the Microsoft product name list.
 ### Step 4: Final Fix Applied
 
 Deleted ALL conditions from `E04_AutomationRule`. 
-Rule now triggers on ANY incident created in soc-workspace.
+Rule is configured to match any new incident; automatic execution requires a fresh incident and correlated run history.
 
 ![Automation Rule Fixed](../../screenshots/EX04_04_actions-permissions-warning.png)
 
@@ -86,7 +86,7 @@ Rule now triggers on ANY incident created in soc-workspace.
 
 ### Runs Tab — Empty Before Fix
 
-![Runs Empty](../../screenshots/EX04_07_playbook-succeeded-runs-tab.png)
+*Reported observation; separate screenshot unavailable.*
 
 ### Playbook Succeeded — Manual Trigger Confirmed
 
@@ -106,7 +106,7 @@ Full incident payload received by Logic App:
 **Key fields confirmed in output:**
 - `objectEventType: Create` — incident creation event captured
 - `WorkspaceName: soc-workspace` — correct workspace
-- `assignedTo: hurly.soclab@outlook.com` — analyst account
+- `assignedTo: [redacted lab analyst account]` — analyst account
 - `alertProductNames: ["Azure Sentinel"]` — **smoking gun**
 - `tactics: ["Reconnaissance"]` — MITRE confirmed
 - `labels: [{"labelName": "LabTest"}]` — lab tag present
@@ -134,7 +134,7 @@ Full incident payload received by Logic App:
 
 | Tactic | Technique | Relevance |
 |---|---|---|
-| Defense Evasion | T1562 — Impair Defenses | Misconfigured automation = detection gap |
+| Defense Evasion | Not applicable | Configuration error alone is not evidence of adversary defense evasion |
 | Initial Access | T1078 — Valid Accounts | Incident: Suspicious AWS CLI by `mirage` |
 | Reconnaissance | T1595 — Active Scanning | Tactics field confirmed in JSON output |
 
@@ -149,7 +149,7 @@ third-party vendors (CrowdStrike, Palo Alto, Okta, CloudTrail, GCP, MailGuard365
 
 ### Why It Failed Silently
 Sentinel automation rules do not throw errors when conditions don't match — 
-they simply skip execution. No alert, no log entry, no notification. 
+they simply skip execution. Check available automation diagnostics and run history. 
 The rule appeared Active and healthy.
 
 ### Earlier Detection Method

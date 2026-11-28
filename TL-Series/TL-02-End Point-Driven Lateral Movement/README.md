@@ -1,4 +1,4 @@
-> ⚠️ **CONSTRUCTED SCENARIO** — Sentinel Training Lab data expired June 3, 2026 before this lab session could be executed. All KQL queries, MITRE mappings, and investigation logic are based on the documented run sheet. No live screenshots available. This is consistent with the rest of the TL series (TL-01 through TL-04) which were also constructed due to schema/data availability constraints.
+> ⚠️ **CONSTRUCTED SCENARIO** — Sentinel Training Lab data expired June 3, 2026 before this lab session could be executed. All KQL queries, MITRE mappings, and investigation logic are based on the documented run sheet. No live screenshots available. Other TL articles have separate evidence status; this statement applies only to this run sheet.
 
 ---
 # TL-02 Run Sheet — Endpoint-Driven Lateral Movement
@@ -256,27 +256,27 @@ CrowdStrike detected suspicious process on [DEVICE]. I expect to find:
 - Possible internal east-west movement
 
 ### Query 01 — CrowdStrike Detection
-![01-crowdstrike-detection](screenshots/01-crowdstrike-detection.png)
+*Planned evidence: 01-crowdstrike-detection (`01-crowdstrike-detection.png`); not captured.*
 **Finding:** [what tactic/technique appeared]
 
 ### Query 02 — CrowdStrike Alert Severity
-![02-crowdstrike-alert-severity](screenshots/02-crowdstrike-alert-severity.png)
+*Planned evidence: 02-crowdstrike-alert-severity (`02-crowdstrike-alert-severity.png`); not captured.*
 **Finding:** [severity level, alert name]
 
 ### Query 03 — PaloAlto Outbound
-![03-paloalto-outbound](screenshots/03-paloalto-outbound.png)
+*Planned evidence: 03-paloalto-outbound (`03-paloalto-outbound.png`); not captured.*
 **Finding:** [outbound connections / or 0 results + gap documented]
 
 ### Query 04 — PaloAlto Denied Traffic
-![04-paloalto-denied](screenshots/04-paloalto-denied-traffic.png)
+*Planned evidence: 04-paloalto-denied (`04-paloalto-denied-traffic.png`); not captured.*
 **Finding:** [blocked attempts / or free movement]
 
 ### Query 05 — East-West Internal
-![05-paloalto-east-west](screenshots/05-paloalto-east-west.png)
+*Planned evidence: 05-paloalto-east-west (`05-paloalto-east-west.png`); not captured.*
 **Finding:** [internal spread / or no lateral movement]
 
 ### Query 06 — Kill Chain Timeline
-![06-timeline](screenshots/06-timeline-endpoint-network.png)
+*Planned evidence: 06-timeline (`06-timeline-endpoint-network.png`); not captured.*
 
 ### TP/FP Decision
 **Decision:** [TP / FP]  

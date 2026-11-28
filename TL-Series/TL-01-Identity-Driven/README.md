@@ -11,7 +11,7 @@
 | **Date** | May 7, 2026 |
 | **Severity** | 🔴 Critical |
 | **Actor** | User `mirage` — mirage@pkwork.onmicrosoft.com |
-| **Source IP** | 198.51.100.42 (Moscow, Russia) |
+| **Source IP** | 198.51.100.42 (RFC 5737 documentation IP; simulated Moscow location) |
 | **Initial Signal** | OktaV2_CL — MFA deactivation from anomalous geolocation |
 | **Verdict** | ✅ True Positive — Escalate to L2 immediately |
 
@@ -155,11 +155,11 @@ SecurityIncident
 | Collection | T1074 — Data Staged | xcopy Documents to C:\Temp\staging |
 | Defense Evasion | T1070 — Indicator Removal | NRT Security Event log cleared 11:42 AM |
 
-![MITRE T1556 Technique](screenshots/TL-01-07-MITRE-T1556-Technique.png)
+![MITRE T1556 Detection Strategy](screenshots/TL-01-07-MITRE-T1556-Detection.png)
 
 ![MITRE T1070 Technique](screenshots/TL-01-08-MITRE-T1070-Technique.png)
 
-![MITRE T1556 Detection Strategy](screenshots/TL-01-09-MITRE-T1556-Detection.png)
+![MITRE T1556 Technique](screenshots/TL-01-09-MITRE-T1556-Technique.png)
 
 ![MITRE T1556 Mitigation](screenshots/TL-01-10-MITRE-T1556-Mitigation.png)
 

@@ -1,13 +1,13 @@
 # Exercise 04 — Automation Rules
 
 **SC-200 Domain:** D3 Microsoft Sentinel (50–55%)  
-**Difficulty:** Beginner | **Status:** ✅ Complete
+**Difficulty:** Beginner | **Status:** Reported implementation — verification screenshots unavailable
 
 ---
 
 ## What This Exercise Covers
 
-Manual incident triage doesn't scale. **Automation rules** in Microsoft Sentinel allow no-code, automatic enrichment and routing of incidents the moment they're created — without needing a Logic App (playbook). This exercise creates two automation rules: one that tags AWS threat incidents, and one that escalates log-clearing events to Critical severity. These are the kind of workflow improvements that directly reduce analyst MTTD (Mean Time to Detect) and MTTR (Mean Time to Respond).
+Manual incident triage doesn't scale. **Automation rules** in Microsoft Sentinel allow no-code, automatic enrichment and routing of incidents the moment they're created — without needing a Logic App (playbook). This exercise creates two automation rules: one that tags AWS threat incidents, and one that escalates log-clearing events to High severity. These are the kind of workflow improvements that directly reduce analyst MTTD (Mean Time to Detect) and MTTR (Mean Time to Respond).
 
 ---
 
@@ -17,7 +17,7 @@ Manual incident triage doesn't scale. **Automation rules** in Microsoft Sentinel
 
 | | Automation Rules | Playbooks (Logic Apps) |
 |--|-----------------|----------------------|
-| **Requires code?** | ❌ No | ✅ Yes (Logic App designer) |
+| **Requires code?** | ❌ No | No — visual designer; code optional |
 | **Requires Azure resources?** | ❌ No | ✅ Yes (Logic App instance) |
 | **Actions available** | Tags, severity, owner, status, suppress, run playbook | Anything — block IP, disable account, send Teams/email |
 | **Execution trigger** | Incident created or updated | Triggered by automation rule or manually |
@@ -84,11 +84,11 @@ Microsoft Sentinel → Configuration → Automation → + Create → Automation 
 | **Condition** | Analytic rule name **Contains** `Security Event log cleared` |
 | **Action 1** | Add tags → `defense-evasion` |
 | **Action 2** | Add tags → `log-tampering` |
-| **Action 3** | Change severity → **Critical** |
+| **Action 3** | Change severity → **High** |
 | **Order** | 2 |
 | **Status** | Enabled |
 
-**Why this matters:** Log clearing (T1562.008 — Defense Evasion) is a high-priority signal. An attacker who can clear Windows Security Event logs is actively trying to blind the SOC. Auto-escalating to Critical ensures it doesn't get buried in a backlog of Medium incidents.
+**Why this matters:** Log clearing (T1070.001 — Defense Evasion) is a high-priority signal. An attacker who can clear Windows Security Event logs is actively trying to blind the SOC. Auto-escalating to High ensures it doesn't get buried in a backlog of Medium incidents.
 
 📸 *[Screenshot — second automation rule showing three actions including severity escalation]*
 
@@ -101,7 +101,7 @@ Microsoft Sentinel → Configuration → Automation → + Create → Automation 
 | Order | Name | Trigger | Condition | Actions |
 |-------|------|---------|-----------|---------|
 | 1 | Tag AWS threat incidents | Incident created | Rule name contains "AWS" | Add tags: cloud-threat, aws |
-| 2 | Escalate log cleared events | Incident created | Rule name contains "Security Event log cleared" | Add tags: defense-evasion, log-tampering; Change severity → Critical |
+| 2 | Escalate log cleared events | Incident created | Rule name contains "Security Event log cleared" | Add tags: defense-evasion, log-tampering; Change severity → High |
 
 **Execution logic:**
 - Rules run in **priority order** (lowest number first)
@@ -115,13 +115,13 @@ Microsoft Sentinel → Configuration → Automation → + Create → Automation 
 
 ### Step 5 — Verify the Automation Rules
 
-Confirmed tags and severity changes were applied to newly triggered incidents.
+Reported verification; supporting screenshots unavailable. Re-test with a new matching incident.
 
 **Verification path:**  
 Microsoft Sentinel → Threat management → Incidents → Find a matching incident → Check tags and severity
 
 📸 *[Screenshot — incident detail showing auto-applied tags "cloud-threat" and "aws"]*  
-📸 *[Screenshot — log-cleared incident showing Critical severity and tags "defense-evasion", "log-tampering"]*
+📸 *[Screenshot — log-cleared incident showing High severity and tags "defense-evasion", "log-tampering"]*
 
 ---
 
@@ -157,7 +157,7 @@ Microsoft Sentinel → Threat management → Incidents → Find a matching incid
 
 | Technique | ID | Automation Rule Created |
 |-----------|----|------------------------|
-| Defense Evasion: Indicator Removal (Log Clearing) | T1562.008 | Escalate log cleared events → Critical |
+| Defense Evasion: Indicator Removal (Log Clearing) | T1070.001 | Escalate log cleared events → High |
 | Cloud resource abuse | T1496 | Tag AWS threat incidents → cloud-threat, aws |
 
 ---
@@ -165,8 +165,8 @@ Microsoft Sentinel → Threat management → Incidents → Find a matching incid
 ## Key Takeaways
 
 - Automation rules = **no-code triage automation** — tags, severity, owner, status. Zero Azure resources required
-- Playbooks = **code-based response automation** — requires Logic App, used for containment and notification
+- Playbooks = **workflow-based response automation** — requires Logic App, used for containment and notification
 - Humans always own TP/FP decisions, escalation calls, and legal/policy decisions — automation never decides
 - Rule priority order matters — lower number executes first
 - `Contains` in rule name conditions is more flexible than exact match — one rule can target multiple analytics rules
-- Log clearing (T1562.008) is a Critical-severity signal that should always auto-escalate — if an attacker is clearing logs, they're already inside and aware of the SOC
+- Log clearing (T1070.001) is a High-severity signal that should be evaluated against context and escalation policy — if an attacker is clearing logs, they're already inside and aware of the SOC

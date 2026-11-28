@@ -1,11 +1,13 @@
 # SC-03 | C2 Beacon — Compromised Endpoint Communicating with Command & Control
 
+> **Evidence status:** Conceptual investigation. The timeline, results, conclusions and response actions below are scenario assumptions or proposed actions, not verified observations. Original analysis is retained for learning; execute and validate queries before claiming results.
+
 **Scenario ID:** SC-03  
 **Classification:** Command & Control / Malware Infection  
 **Severity:** 🔴 Critical  
 **Platform:** Microsoft Sentinel + Microsoft Defender XDR + CrowdStrike  
 **Author:** Hurly Cabalan  
-**Status:** Investigation Complete  
+**Status:** Conceptual scenario — execution evidence unavailable  
 
 ---
 
@@ -60,7 +62,7 @@ CrowdStrikeDetections
 
 **Expected Result:** Multiple detections with the same remote IP at regular intervals.
 
-**Actual Result:** ✅ 4 detections, 185.220.x.x, intervals of 10 minutes ±3 seconds. **Beacon pattern confirmed — automated implant.**
+**Illustrative result (not verified):** ✅ 4 detections, 185.220.x.x, intervals of 10 minutes ±3 seconds. **Beacon pattern confirmed — automated implant.**
 
 ---
 
@@ -78,7 +80,7 @@ CrowdStrikeAlerts
 
 **Expected Result:** PowerShell encoded command alert as the earliest event — initial stager execution.
 
-**Actual Result:** ✅ `"Suspicious PowerShell — Base64 Encoded Command"` at 09:34 UTC — 7 minutes before first beacon. **PowerShell stager = initial infection vector.**
+**Illustrative result (not verified):** ✅ `"Suspicious PowerShell — Base64 Encoded Command"` at 09:34 UTC — 7 minutes before first beacon. **PowerShell stager = initial infection vector.**
 
 ---
 
@@ -98,7 +100,7 @@ CrowdStrikeDetections
 
 **Expected Result:** Multiple connections from one host to the same IP, confirming consistent destination.
 
-**Actual Result:** ✅ 4 connections, first seen 09:41, last seen 10:11. **Single C2 destination, consistent target — not random noise.**
+**Illustrative result (not verified):** ✅ 4 connections, first seen 09:41, last seen 10:11. **Single C2 destination, consistent target — not random noise.**
 
 > **TI Check:** 185.220.x.x matches known Cobalt Strike C2 infrastructure in ThreatIntelligenceIndicator table (added via MISP feed). **Known-bad confirmation.**
 
@@ -119,7 +121,7 @@ CrowdStrikeAlerts
 
 **Expected Result:** LSASS memory read alert — credential harvesting in progress.
 
-**Actual Result:** ✅ `"LSASS Memory Read — Potential Credential Dumping"` at 10:22 UTC. **Credential harvesting confirmed — lateral movement risk elevated to CRITICAL.**
+**Illustrative result (not verified):** ✅ `"LSASS Memory Read — Potential Credential Dumping"` at 10:22 UTC. **Credential harvesting confirmed — lateral movement risk elevated to CRITICAL.**
 
 ---
 
@@ -133,7 +135,7 @@ CrowdStrikeAlerts
 | LSASS memory read 48 minutes post-infection | ✅ Strong |
 | Single consistent destination — not CDN or cloud service | ✅ Strong |
 
-**VERDICT: ✅ TRUE POSITIVE — Active C2 Beacon with Credential Harvesting in Progress**
+**Illustrative verdict (not verified): ✅ TRUE POSITIVE — Active C2 Beacon with Credential Harvesting in Progress**
 
 ---
 

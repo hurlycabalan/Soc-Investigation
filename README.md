@@ -18,7 +18,7 @@ These three investigations are the best representation of my analytical approach
 |---|---|---|---|---|
 | SC-06 | GCP Cloud Attack: Privilege Escalation, Cryptomining & Data Exfiltration | GCPAuditLogs | T1098.001 · T1562.008 · T1530 · T1552 · T1496 | ✅ Real KQL results + screenshots |
 | SC-01 | Brute Force Attack — Identity Investigation | Okta / Entra ID | T1110.001 · T1078 | Investigation documented |
-| SC-03 | Credential-Based Attack | Multi-vendor | T1110 · T1621 | Investigation documented |
+| SC03 | Phishing Email Investigation | Multi-vendor | Phishing analysis | Investigation documented |
 
 ---
 
@@ -30,9 +30,9 @@ Extended lab work demonstrating breadth across attack types and vendor environme
 
 | Scenario | Description |
 |---|---|
-| SC-02 | Endpoint detection and process investigation |
-| SC-04 | Network-based lateral movement |
-| SC-05 | Cloud workload detection |
+| SC-02 | Insider threat (conceptual) |
+| SC-04 | Account takeover (conceptual) |
+| SC-05 | Public storage exposure (conceptual) |
 
 **TL Series — Multi-Vendor Kill Chains**
 
@@ -40,11 +40,11 @@ Constructed kill chain scenarios mapping attacker progression across multiple se
 
 | Folder | Scenario | Vendors |
 |---|---|---|
-| [TL-01](https://github.com/hurlycabalan/Soc-Investigation/tree/main/TL-Series/TL-01) | Identity-first attack | Okta → CrowdStrike |
-| [TL-02](https://github.com/hurlycabalan/Soc-Investigation/tree/main/TL-Series/TL-02) | Endpoint-first attack | CrowdStrike → Palo Alto |
-| [TL-03](https://github.com/hurlycabalan/Soc-Investigation/tree/main/TL-Series/TL-03) | Network-first reverse | Palo Alto → CrowdStrike → Okta |
-| [TL-04](https://github.com/hurlycabalan/Soc-Investigation/tree/main/TL-Series/TL-04) | Cloud-only attack | AWS → GCP |
-| [TL-05](https://github.com/hurlycabalan/Soc-Investigation/tree/main/TL-Series/TL-05) | Full kill chain capstone | MailGuard → Okta → CrowdStrike → Palo Alto → AWS → GCP |
+| [TL-01](https://github.com/hurlycabalan/Soc-Investigation/tree/main/TL-Series/TL-01-Identity-Driven) | Identity-first attack | Okta → CrowdStrike |
+| [TL-02](https://github.com/hurlycabalan/Soc-Investigation/tree/main/TL-Series/TL-02-End%20Point-Driven%20Lateral%20Movement) | Endpoint-first attack | CrowdStrike → Palo Alto |
+| [TL-03](https://github.com/hurlycabalan/Soc-Investigation/tree/main/TL-Series/TL-03-Network-Driven) | Network-first reverse | Palo Alto → CrowdStrike → Okta |
+| [TL-04](https://github.com/hurlycabalan/Soc-Investigation/tree/main/TL-Series/TL-04-Cloud%20Credential%20Abuse) | Cloud-only attack | AWS → GCP |
+| [TL-05](https://github.com/hurlycabalan/Soc-Investigation/tree/main/TL-Series/TL-05-Full%20Kill%20Chain) | Full kill chain capstone | MailGuard → Okta → CrowdStrike → Palo Alto → AWS → GCP |
 
 ---
 
@@ -73,7 +73,7 @@ Every investigation in this portfolio follows the same structured approach:
 6. **Hardening** — Specific controls recommended to prevent recurrence
 7. **Lessons Learned** — One uncertainty, one failed query, analyst reflection
 
-> Single query is never sufficient for TP/FP. Every escalation decision in this portfolio is backed by at least two correlated signals.
+> Corroborate findings where possible; a single high-confidence signal may justify escalation. SC-02 through SC-05 (hyphenated IDs) are conceptual pending execution evidence; TL-02 and TL-05 are unexecuted run sheets. Screenshot-backed articles report lab observations, not production incidents.
 
 ---
 

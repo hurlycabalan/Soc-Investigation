@@ -1,12 +1,14 @@
 # SC-02 | Insider Threat — Unauthorized Data Access & Exfiltration
 
+> **Evidence status:** Conceptual investigation. The timeline, results, conclusions and response actions below are scenario assumptions or proposed actions, not verified observations. Original analysis is retained for learning; execute and validate queries before claiming results.
+
 **Scenario ID:** SC-02  
 **Classification:** Insider Threat  
 **Severity:** 🔴 High  
 **Platform:** Microsoft Sentinel + Microsoft Defender XDR  
 **Subject:** Alex Turner  
 **Author:** Hurly Cabalan  
-**Status:** Investigation In Progress
+**Status:** Conceptual scenario — execution evidence unavailable
 
 ---
 
@@ -59,15 +61,15 @@ OktaV2_CL
 | sort by TimeGenerated asc
 ```
 
-**Expected Result:** Authentication from known office IP, no MFA failures — confirms this is the real user, not an external attacker using stolen creds.
+**Expected Result:** Authentication from known office IP, no MFA failures — supports familiar authentication context but does not exclude stolen credentials or session compromise.
 
-**Actual Result:** _(Screenshot placeholder — query results showing clean Okta session)_
+**Illustrative result (not verified):** _(Screenshot placeholder — query results showing clean Okta session)_
 
 **Evidence Summary:**
 - ✅ Login from registered device
 - ✅ Qatar office IP confirmed
 - ✅ MFA passed
-- **Conclusion:** Insider confirmed, not account compromise
+- **Conclusion:** Insider hypothesis; account compromise not excluded
 
 ---
 
@@ -86,7 +88,7 @@ SigninLogs
 
 **Expected Result:** Access to HR Management System and Finance Portal — outside normal Sales role scope.
 
-**Actual Result:** _(Screenshot placeholder — SigninLogs showing HR/Finance access)_
+**Illustrative result (not verified):** _(Screenshot placeholder — SigninLogs showing HR/Finance access)_
 
 **Evidence Summary:**
 - ✅ Accessed HRConnect (outside role)
@@ -110,7 +112,7 @@ DeviceEvents
 
 **Expected Result:** Data staging activity — large file copy, PowerShell compression commands.
 
-**Actual Result:** _(Screenshot placeholder — CrowdStrike/Defender alert showing PowerShell Compress-Archive)_
+**Illustrative result (not verified):** _(Screenshot placeholder — CrowdStrike/Defender alert showing PowerShell Compress-Archive)_
 
 **Evidence Summary:**
 - ✅ Alert: `"Suspicious PowerShell — Compress-Archive on HR directory"`
@@ -134,7 +136,7 @@ OktaV2_CL
 
 **Expected Result:** Baseline of 1–2 app logins/day. Spike to 12 on incident day.
 
-**Actual Result:** _(Screenshot placeholder — 7-day baseline showing spike on incident day)_
+**Illustrative result (not verified):** _(Screenshot placeholder — 7-day baseline showing spike on incident day)_
 
 **Evidence Summary:**
 - ✅ Baseline: 1–2 logins/day
@@ -153,7 +155,7 @@ OktaV2_CL
 | Exfiltration attempt to personal Gmail (blocked) | ✅ Strong | Confirmed |
 | Authentication from known IP, MFA passed | Insider confirmation | Confirmed |
 
-**VERDICT: ✅ TRUE POSITIVE — Insider Threat, Intentional Data Exfiltration Attempt**
+**Illustrative verdict (not verified): ✅ TRUE POSITIVE — Insider Threat, Intentional Data Exfiltration Attempt**
 
 ---
 

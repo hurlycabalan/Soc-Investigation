@@ -1,11 +1,13 @@
 # SC-04 | Account Takeover — Credential Stuffing + MFA Fatigue
 
+> **Evidence status:** Conceptual investigation. The timeline, results, conclusions and response actions below are scenario assumptions or proposed actions, not verified observations. Original analysis is retained for learning; execute and validate queries before claiming results.
+
 **Scenario ID:** SC-04  
 **Classification:** Account Takeover (ATO)  
 **Severity:** 🔴 Critical  
 **Platform:** Microsoft Sentinel + Microsoft Defender XDR  
 **Author:** Hurly Cabalan  
-**Status:** Investigation Complete  
+**Status:** Conceptual scenario — execution evidence unavailable  
 
 ---
 
@@ -58,7 +60,7 @@ SigninLogs
 
 **Expected Result:** High fail count from a single non-Qatar IP — credential stuffing pattern.
 
-**Actual Result:** ✅ 47 failures from 185.220.x.x (known Tor exit node) — **external attacker confirmed.**
+**Illustrative result (not verified):** ✅ 47 failures from 185.220.x.x (known Tor exit node) — **external attacker confirmed.**
 
 ---
 
@@ -77,7 +79,7 @@ OktaV2_CL
 
 **Expected Result:** Multiple `mfa.challenge.sent` events followed by one `mfa.challenge.responded` — fatigue sequence.
 
-**Actual Result:** ✅ 14 push requests in 8 minutes → 1 approved. **MFA fatigue confirmed.**
+**Illustrative result (not verified):** ✅ 14 push requests in 8 minutes → 1 approved. **MFA fatigue confirmed.**
 
 ---
 
@@ -95,7 +97,7 @@ SigninLogs
 
 **Expected Result:** Prior successful login from Qatar, then login from Germany 17 minutes later.
 
-**Actual Result:** ✅ Doha at 02:24 UTC → Frankfurt at 02:41 UTC. **Impossible travel — account is compromised.**
+**Illustrative result (not verified):** ✅ Doha at 02:24 UTC → Frankfurt at 02:41 UTC. **Impossible travel — account is compromised.**
 
 ---
 
@@ -113,7 +115,7 @@ CrowdStrikeAlerts
 
 **Expected Result:** Alerts for remote tool download and suspicious process execution post-authentication.
 
-**Actual Result:** ✅ Alert: `"Remote Access Tool Download — ngrok"` on victim's endpoint. **Persistence attempt confirmed.**
+**Illustrative result (not verified):** ✅ Alert: `"Remote Access Tool Download — ngrok"` on victim's endpoint. **Persistence attempt confirmed.**
 
 ---
 
@@ -127,7 +129,7 @@ CrowdStrikeAlerts
 | ngrok download 11 minutes post-auth | ✅ Strong |
 | ERP + SharePoint access from new IP | ✅ Strong |
 
-**VERDICT: ✅ TRUE POSITIVE — Account Takeover via Credential Stuffing + MFA Fatigue**
+**Illustrative verdict (not verified): ✅ TRUE POSITIVE — Account Takeover via Credential Stuffing + MFA Fatigue**
 
 ---
 

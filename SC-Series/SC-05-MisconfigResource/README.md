@@ -1,11 +1,13 @@
 # SC-05 | Misconfigured Cloud Resource — Public Storage Exposure
 
+> **Evidence status:** Conceptual investigation. The timeline, results, conclusions and response actions below are scenario assumptions or proposed actions, not verified observations. Original analysis is retained for learning; execute and validate queries before claiming results.
+
 **Scenario ID:** SC-05  
 **Classification:** Cloud Misconfiguration / Data Exposure  
 **Severity:** 🟠 High  
 **Platform:** Microsoft Sentinel + GCP Audit Logs + Defender for Cloud  
 **Author:** Hurly Cabalan  
-**Status:** Investigation Complete  
+**Status:** Conceptual scenario — execution evidence unavailable  
 
 ---
 
@@ -57,7 +59,7 @@ GCPAuditLogs
 
 **Expected Result:** An internal service account or admin changed the bucket IAM policy — allUsers binding added.
 
-**Actual Result:** ✅ infra-migration@company.com changed IAM policy at 08:47 UTC — `allUsers` role `roles/storage.objectViewer` added. **Misconfiguration confirmed — human error during migration.**
+**Illustrative result (not verified):** ✅ infra-migration@company.com changed IAM policy at 08:47 UTC — `allUsers` role `roles/storage.objectViewer` added. **Misconfiguration confirmed — human error during migration.**
 
 ---
 
@@ -75,7 +77,7 @@ GCPAuditLogs
 
 **Expected Result:** Multiple external IPs with high GET counts — enumeration pattern.
 
-**Actual Result:** ✅ 3 unique external IPs, one with 847 requests in 4 hours. **Automated enumeration confirmed.**
+**Illustrative result (not verified):** ✅ 3 unique external IPs, one with 847 requests in 4 hours. **Automated enumeration confirmed.**
 
 ---
 
@@ -94,7 +96,7 @@ GCPAuditLogs
 
 **Expected Result:** List of specific filenames accessed — HR contracts, payroll exports, employee records.
 
-**Actual Result:** ✅ Files accessed include: `hr-contracts-2024.xlsx`, `payroll-q1-2025.csv`, `employee-directory.pdf`. **PII confirmed as accessed — regulatory notification may be required.**
+**Illustrative result (not verified):** ✅ Files accessed include: `hr-contracts-2024.xlsx`, `payroll-q1-2025.csv`, `employee-directory.pdf`. **PII confirmed as accessed — regulatory notification may be required.**
 
 ---
 
@@ -113,7 +115,7 @@ GCPAuditLogs
 
 **Expected Result:** Only one bucket modified — not a systematic error.
 
-**Actual Result:** ✅ Only `hr-documents-prod` bucket affected. **Isolated misconfiguration — not systemic.**
+**Illustrative result (not verified):** ✅ Only `hr-documents-prod` bucket affected. **Isolated misconfiguration — not systemic.**
 
 ---
 
@@ -127,7 +129,7 @@ GCPAuditLogs
 | Enumeration pattern from 3 unique external IPs | ✅ Strong |
 | Source IPs include known scanning infrastructure | ✅ Supporting |
 
-**VERDICT: ✅ TRUE POSITIVE — Cloud Misconfiguration with Confirmed External Data Access**
+**Illustrative verdict (not verified): ✅ TRUE POSITIVE — Cloud Misconfiguration with Confirmed External Data Access**
 
 ---
 
